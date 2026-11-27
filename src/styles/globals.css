@@ -1,0 +1,35 @@
+/* Base styles and CSS variables */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
+
+:root {
+  --ivory: #F1EDE2;
+  --electric-blue: #174BFF;
+  --deep-cobalt: #1035B9;
+  --almost-black: #08090C;
+  --paper-white: #FAF8F1;
+  --muted-grey: #85847F;
+  --water-blue: #35A9FF;
+  --signal-orange: #F07838;
+  --earth-brown: #80634C;
+  --waste-green: #789B70;
+}
+
+/* Page background and typography */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--ivory);
+  color: var(--almost-black);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Instrument Serif', serif;
+  color: var(--almost-black);
+}
+
+/* Ensure Tailwind's base styles work */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
