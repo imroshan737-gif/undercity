@@ -15,13 +15,15 @@
 }
 
 /* Page background and typography */
-body {
+html, body {
   font-family: 'DM Sans', sans-serif;
   background-color: var(--ivory);
   color: var(--almost-black);
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {

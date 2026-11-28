@@ -12,6 +12,7 @@ import { Archive } from './components/Archive'
 import { ClosingSection } from './components/ClosingSection'
 import { Footer } from './components/Footer'
 import { LoadingScreen } from './components/LoadingScreen'
+import { CustomCursor } from './components/CustomCursor'
 import './styles/globals.css'
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
 
       {!loading && (
         <>
+          <CustomCursor />
           <Navbar />
           <main>
             <Hero />

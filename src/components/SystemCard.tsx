@@ -5,6 +5,7 @@ import { System } from '../data/systems'
 interface SystemCardProps {
   system: System
   colSpanClass: string
+  onSelect: (system: System) => void
 }
 
 function SystemArtwork({ id, color }: { id: string; color: string }) {
@@ -82,38 +83,34 @@ function SystemArtwork({ id, color }: { id: string; color: string }) {
   }
 }
 
-export function SystemCard({ system, colSpanClass }: SystemCardProps) {
+export function SystemCard({ system, colSpanClass, onSelect }: SystemCardProps) {
   return (
-    <motion.a
-      href="#atlas"
-      whileHover="hover"
-      className={`${colSpanClass} bg-[var(--ivory)] border border-[var(--almost-black)]/15 p-8 flex flex-col justify-between group relative overflow-hidden transition-all duration-300 hover:border-[var(--electric-blue)]`}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      onClick={() => onSelect(system)}
+      className={`${colSpanClass} bg-[var(--ivory)] border border-[var(--almost-black)]/15 p-8 flex flex-col justify-between group relative overflow-hidden transition-all duration-300 hover:border-[var(--electric-blue)] cursor-pointer`}
     >
-      {/* Top Label & Arrow */}
       <div className="flex justify-between items-center mb-6">
         <span className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[var(--muted-grey)] group-hover:text-[var(--electric-blue)] transition-colors">
           {system.label}
         </span>
         <motion.span
           variants={{ hover: { x: 4, y: -4 } }}
-          transition={{ duration: 0.2 }}
           className="text-lg font-bold text-[var(--almost-black)] group-hover:text-[var(--electric-blue)]"
         >
           ↗
         </motion.span>
       </div>
 
-      {/* Artwork Region */}
       <div className="my-4 py-4 border-y border-[var(--almost-black)]/5 group-hover:border-[var(--electric-blue)]/20 transition-colors">
-        <motion.div
-          variants={{ hover: { scale: 1.03 } }}
-          transition={{ duration: 0.3 }}
-        >
+        <motion.div variants={{ hover: { scale: 1.03 } }}>
           <SystemArtwork id={system.id} color={system.color} />
         </motion.div>
       </div>
 
-      {/* Content Area */}
       <div className="space-y-3 mt-4">
         <h3 className="font-serif text-2xl md:text-3xl text-[var(--almost-black)] group-hover:text-[var(--electric-blue)] transition-colors">
           "{system.headline}"
@@ -123,11 +120,10 @@ export function SystemCard({ system, colSpanClass }: SystemCardProps) {
         </p>
       </div>
 
-      {/* Subtle indicator accent line on bottom */}
       <div
         className="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full transition-all duration-500"
         style={{ backgroundColor: system.color }}
       />
-    </motion.a>
+    </motion.div>
   )
 }

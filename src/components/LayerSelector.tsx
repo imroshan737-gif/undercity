@@ -35,13 +35,13 @@ export function LayerSelector({
   onToggleVisibility,
 }: LayerSelectorProps) {
   return (
-    <div className="w-full md:w-[230px] bg-[#08090C] border-r border-[#FAF8F1]/10 p-6 flex flex-col justify-between select-none">
-      <div>
-        <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#85847F] mb-6">
+    <div className="w-full lg:w-[230px] bg-[#08090C] lg:border-r border-[#FAF8F1]/10 p-4 lg:p-6 flex flex-row lg:flex-col justify-start lg:justify-between select-none">
+      <div className="w-full">
+        <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#85847F] mb-4 lg:mb-6">
           EXPLORE SYSTEMS
         </div>
 
-        <div className="space-y-2">
+        <div className="flex flex-row lg:flex-col overflow-x-auto space-x-2 lg:space-x-0 lg:space-y-2">
           {systems.map((system) => {
             const isSelected = selectedSystem?.id === system.id
             const isVisible = visibleSystems[system.id] ?? true
@@ -50,7 +50,7 @@ export function LayerSelector({
               <div
                 key={system.id}
                 onClick={() => onSelectSystem(system)}
-                className={`group flex items-center justify-between p-3 cursor-pointer transition-all border ${
+                className={`group flex items-center justify-between p-2 lg:p-3 cursor-pointer transition-all border shrink-0 lg:shrink min-w-[150px] lg:min-w-0 ${
                   isSelected
                     ? 'bg-[#174BFF]/20 border-[#174BFF] text-[#FAF8F1]'
                     : 'bg-transparent border-transparent hover:bg-[#FAF8F1]/5 text-[#FAF8F1]/80 hover:text-[#FAF8F1]'
@@ -60,7 +60,7 @@ export function LayerSelector({
                   <span style={{ color: system.color }} className="flex items-center">
                     {getSystemIcon(system.id)}
                   </span>
-                  <span className="text-xs font-medium uppercase tracking-wider">
+                  <span className="text-xs font-medium uppercase tracking-wider whitespace-nowrap">
                     {system.name}
                   </span>
                 </div>
@@ -92,7 +92,7 @@ export function LayerSelector({
         </div>
       </div>
 
-      <div className="pt-6 border-t border-[#FAF8F1]/10 text-[10px] uppercase tracking-widest text-[#85847F]">
+      <div className="hidden lg:block pt-6 border-t border-[#FAF8F1]/10 text-[10px] uppercase tracking-widest text-[#85847F]">
         MULTIPLE LAYERS ACTIVE
       </div>
     </div>
