@@ -35,7 +35,7 @@ export function SystemDetails({ system }: SystemDetailsProps) {
   }
 
   return (
-    <div className="w-full md:w-[250px] bg-[#08090C] border-l border-[#FAF8F1]/10 p-6 text-[#FAF8F1] flex flex-col justify-between">
+    <div className="w-full lg:w-[250px] bg-[#08090C] lg:border-l border-[#FAF8F1]/10 p-6 text-[#FAF8F1] flex flex-col justify-between">
       <div className="space-y-6">
         <div>
           <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#85847F] mb-2">
