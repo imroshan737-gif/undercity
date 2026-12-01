@@ -67,7 +67,7 @@ Open the local URL shown in the terminal (usually `http://localhost:5173`).
 ### Other commands
 
 ```bash
-npm run build     # type-check and create a production build in /dist
+npm run build   # type-check and create a production build in /dist
 npm run preview   # preview the production build locally
 ```
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, Suspense, lazy } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
@@ -14,6 +14,11 @@ import { Footer } from './components/Footer'
 import { LoadingScreen } from './components/LoadingScreen'
 import { CustomCursor } from './components/CustomCursor'
 import './styles/globals.css'
+
+const LazyAtlas = lazy(() => import('./components/CityAtlas').then(m => ({ default: m.CityAtlas })))
+const LazyConnectionMap = lazy(() => import('./components/ConnectionMap').then(m => ({ default: m.ConnectionMap })))
+const LazyFailureSimulation = lazy(() => import('./components/FailureSimulation').then(m => ({ default: m.FailureSimulation })))
+const LazyTimeline = lazy(() => import('./components/CityTimeline').then(m => ({ default: m.CityTimeline })))
 
 function App() {
   const [loading, setLoading] = useState(true)
@@ -32,10 +37,12 @@ function App() {
             <Hero />
             <IntroSection />
             <SystemsGrid />
-            <CityAtlas />
-            <ConnectionMap />
-            <FailureSimulation />
-            <CityTimeline />
+            <Suspense fallback={<div className="h-96" />}>
+              <LazyAtlas />
+              <LazyConnectionMap />
+              <LazyFailureSimulation />
+              <LazyTimeline />
+            </Suspense>
             <Archive />
             <ClosingSection />
           </main>
