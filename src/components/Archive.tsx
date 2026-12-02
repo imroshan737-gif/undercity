@@ -21,7 +21,7 @@ const archiveItems: ArchiveItem[] = [
     copy: 'A surface for people, not cars.',
     details: 'In 2100, the streets belong to pedestrians, with most logistics and transport pushed to the layers below.',
     annotations: ['Pedestrian Thoroughfares', 'Building Foundations', 'Storm Gutter Inlets', 'Asphalt Sub-base'],
-    image: '/src/assets/images/desktop/archive-surface.webp',
+    image: '/archive-surface.webp',
   },
   {
     id: 'shallow',
@@ -31,7 +31,7 @@ const archiveItems: ArchiveItem[] = [
     copy: 'The heartbeat of the 2100 grid.',
     details: 'This layer manages instant data and water supply, fully automated and integrated into every building structure.',
     annotations: ['Potable Water Mains', 'Fiber Optic Vaults', 'Electrical Distribution', 'Natural Gas Feeders'],
-    image: '/src/assets/images/desktop/archive-networks.webp',
+    image: '/archive-networks.webp',
   },
   {
     id: 'transport',
@@ -41,7 +41,7 @@ const archiveItems: ArchiveItem[] = [
     copy: 'Movement, automated and instant.',
     details: 'A seamless web of hyper-speed logistics and transit corridors that keep the city humming without a sound.',
     annotations: ['High-Capacity Metro Tunnels', 'Station Mezzanines', 'Ventilation Shafts', 'Emergency Evacuation Passages'],
-    image: '/src/assets/images/desktop/archive-transport.webp',
+    image: '/archive-transport.webp',
   },
   {
     id: 'deep',
@@ -51,7 +51,7 @@ const archiveItems: ArchiveItem[] = [
     copy: 'The foundation of the future.',
     details: 'Deep geothermal exchanges and massive data reservoirs that regulate the climate and energy balance for the city.',
     annotations: ['Geological Bedrock Strata', 'Storm Overflow Reservoirs', 'Geothermal Heat Pumps', 'Deep Aquifer Wells'],
-    image: '/src/assets/images/desktop/archive-deep.webp',
+    image: '/archive-deep.webp',
   },
 ]
 

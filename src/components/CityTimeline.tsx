@@ -19,7 +19,7 @@ const timePoints: TimePoint[] = [
     description: 'Infrastructure systems ramp up to meet the early morning demand as the city transitions from rest to activity.',
     indicators: [{ label: 'TRANSPORT', value: '45%' }, { label: 'ENERGY', value: '30%' }, { label: 'NETWORK', value: '20%' }],
     bgColor: '#F1EDE2',
-    image: '/src/assets/images/desktop/timeline-0600.webp',
+    image: '/timeline-0600.webp',
   },
   {
     id: 'noon',
@@ -28,7 +28,7 @@ const timePoints: TimePoint[] = [
     description: 'High consumption across all utility grids. Infrastructure systems operate at sustained high efficiency levels.',
     indicators: [{ label: 'TRANSPORT', value: '80%' }, { label: 'ENERGY', value: '95%' }, { label: 'NETWORK', value: '85%' }],
     bgColor: '#D9D3C2',
-    image: '/src/assets/images/desktop/timeline-1200.webp',
+    image: '/timeline-1200.webp',
   },
   {
     id: 'rush',
@@ -37,7 +37,7 @@ const timePoints: TimePoint[] = [
     description: 'Movement intensifies. Transport networks face maximum demand and power consumption shifts significantly.',
     indicators: [{ label: 'TRANSPORT', value: '100%' }, { label: 'ENERGY', value: '85%' }, { label: 'NETWORK', value: '90%' }],
     bgColor: '#A69E8C',
-    image: '/src/assets/images/desktop/timeline-1800.webp',
+    image: '/timeline-1800.webp',
   },
   {
     id: 'night',
@@ -46,7 +46,7 @@ const timePoints: TimePoint[] = [
     description: 'Demand drops to a baseline. Underground maintenance and automated background processes take over.',
     indicators: [{ label: 'TRANSPORT', value: '10%' }, { label: 'ENERGY', value: '40%' }, { label: 'NETWORK', value: '50%' }],
     bgColor: '#08090C',
-    image: '/src/assets/images/desktop/timeline-0000.webp',
+    image: '/timeline-0000.webp',
   },
 ]
 

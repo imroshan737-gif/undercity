@@ -4,7 +4,7 @@ export function HeroIllustration() {
   return (
     <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
       <img
-        src="/src/assets/images/desktop/hero-city.webp"
+        src="/hero-city.webp"
         alt="Undercity Architectural Cross-Section"
         loading="lazy"
         width={1440}

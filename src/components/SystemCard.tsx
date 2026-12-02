@@ -9,12 +9,12 @@ interface SystemCardProps {
 
 function SystemArtwork({ id }: { id: string }) {
   const images: Record<string, string> = {
-    water: '/src/assets/images/desktop/card-water.webp',
-    power: '/src/assets/images/desktop/card-power.webp',
-    mobility: '/src/assets/images/desktop/card-transport.webp',
-    connectivity: '/src/assets/images/desktop/card-digital.webp',
-    waste: '/src/assets/images/desktop/card-waste.webp',
-    climate: '/src/assets/images/desktop/card-climate.webp',
+    water: '/card-water.webp',
+    power: '/card-power.webp',
+    mobility: '/card-transport.webp',
+    connectivity: '/card-digital.webp',
+    waste: '/card-waste.webp',
+    climate: '/card-climate.webp',
   }
 
   const src = images[id]

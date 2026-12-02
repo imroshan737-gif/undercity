@@ -32,7 +32,7 @@ export function Hero({ onLoadComplete }: HeroProps) {
       {/* Absolute layer covering the hero: object-fit: cover, object-position: bottom right, pointer-events-none, z-index: 0, opacity: 0.3 */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 opacity-30">
         <img
-          src="/src/assets/images/desktop/hero-city.webp"
+          src="/hero-city.webp"
           alt=""
           className="w-full h-full object-cover object-bottom right-0"
         />

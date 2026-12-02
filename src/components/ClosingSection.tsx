@@ -57,7 +57,7 @@ export function ClosingSection() {
         {/* Right Engraved City Illustration */}
         <div className="md:col-span-6 relative h-[450px] overflow-hidden bg-[var(--ivory)] border border-[var(--paper-white)]/20 shadow-2xl">
           <img
-            src="/src/assets/images/desktop/closing-plate.webp"
+            src="/closing-plate.webp"
             alt="City Closing Plate"
             loading="lazy"
             width={600}
