@@ -7,7 +7,7 @@
   --deep-cobalt: #1035B9;
   --almost-black: #08090C;
   --paper-white: #FAF8F1;
-  --muted-grey: #85847F;
+  --muted-grey: #4A4A4A;
   --water-blue: #35A9FF;
   --signal-orange: #F07838;
   --earth-brown: #80634C;
@@ -24,12 +24,15 @@ html, body {
   box-sizing: border-box;
   max-width: 100vw;
   overflow-x: hidden;
+  font-size: 17px;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Instrument Serif', serif;
   color: var(--almost-black);
 }
+
+.text-muted-grey { color: var(--muted-grey); }
 
 /* Prefers-reduced-motion support */
 @media (prefers-reduced-motion: reduce) {

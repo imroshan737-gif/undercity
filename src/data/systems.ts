@@ -5,6 +5,7 @@ export interface System {
   headline: string
   description: string
   color: string
+  link: string
 }
 
 export const systems: System[] = [
@@ -12,48 +13,54 @@ export const systems: System[] = [
     id: 'water',
     name: 'Water Network',
     label: '01 / WATER NETWORK',
-    headline: 'Every drop has a route.',
-    description: 'Explore the hidden network that moves water through reservoirs, pipes, treatment facilities and homes.',
+    headline: 'Fluids for a future city.',
+    description: 'Autonomous reservoirs and smart pipes that manage every drop of water for a city of millions.',
     color: '#35A9FF',
+    link: 'https://www.xylem.com/en-us/resources/blog-posts/making-waves/rethinking-resilience-how-utilities-are-delivering/',
   },
   {
     id: 'power',
     name: 'Electricity Grid',
     label: '02 / ELECTRICITY GRID',
-    headline: 'Power never travels alone.',
-    description: 'Discover how substations, transmission networks and distribution lines deliver electricity across a city.',
+    headline: 'Energy without the waste.',
+    description: 'Renewable power grids that automatically balance supply and demand for 2100 needs.',
     color: '#F07838',
+    link: 'https://www.iea.org/reports/modernising-grids-in-the-age-of-electricity',
   },
   {
     id: 'mobility',
     name: 'Mobility',
     label: '03 / TRANSPORT NETWORK',
-    headline: 'The city has another road system.',
-    description: 'Go beneath the streets to discover metro lines, underground passages and transport connections.',
+    headline: 'Transit at the speed of thought.',
+    description: 'Hyper-efficient subterranean transit and logistics tunnels moving people and goods instantly.',
     color: '#80634C',
+    link: 'https://www.iso.org/transport/smart-city-mobility',
   },
   {
     id: 'connectivity',
     name: 'Connectivity',
     label: '04 / DIGITAL NETWORK',
-    headline: 'The invisible information highway.',
-    description: 'Explore the cables, communication networks and connections that keep the modern city online.',
+    headline: 'Information in the substrate.',
+    description: 'The neural network of the city—a high-bandwidth backbone that links all automated services.',
     color: '#35A9FF',
+    link: 'https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/',
   },
   {
     id: 'waste',
     name: 'Waste System',
     label: '05 / WASTE SYSTEM',
-    headline: 'Where everything goes.',
-    description: 'Follow the hidden pathways that move wastewater, stormwater and urban waste away from the surface.',
+    headline: 'Nothing is truly lost.',
+    description: 'Advanced pneumatic recycling and repurposing channels that turn city waste into pure resource.',
     color: '#789B70',
+    link: 'https://www.worldbank.org/en/programs/tokyo-development-learning-center/brief/what_a_waste_3',
   },
   {
     id: 'climate',
     name: 'Climate',
     label: '06 / URBAN CLIMATE',
-    headline: 'The ground has a temperature.',
-    description: 'Discover how underground environments, heat, soil and water influence the conditions above.',
+    headline: 'Cooling the concrete jungle.',
+    description: 'Deep earth heat exchange systems that stabilize temperatures for a sustainable 2100 climate.',
     color: '#F07838',
+    link: 'https://unhabitat.org/world-cities-report-2024-cities-and-climate-action',
   },
 ]

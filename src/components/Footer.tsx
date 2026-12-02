@@ -14,15 +14,15 @@ export function Footer() {
             </svg>
             <span className="font-sans font-bold text-lg tracking-widest uppercase">UNDERCITY</span>
           </div>
-          <p className="text-[12px] uppercase tracking-[0.2em] text-[var(--muted-grey)]">
+          <p className="text-[15px] uppercase tracking-[0.2em] text-[var(--muted-grey)]">
             THE CITY BENEATH THE CITY.
           </p>
         </div>
 
         {/* CENTRE */}
         <div className="md:col-span-4 space-y-3">
-          <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted-grey)] mb-4">EXPLORE</h4>
-          <ul className="space-y-2 text-sm font-sans">
+          <h4 className="text-[14px] font-bold uppercase tracking-[0.2em] text-[var(--muted-grey)] mb-4">EXPLORE</h4>
+          <ul className="space-y-2 text-[17px] font-sans">
             <li><a href="#discover" className="hover:text-[var(--electric-blue)] transition-colors">Discover</a></li>
             <li><a href="#layers" className="hover:text-[var(--electric-blue)] transition-colors">The Layers</a></li>
             <li><a href="#connections" className="hover:text-[var(--electric-blue)] transition-colors">The Connections</a></li>
@@ -32,8 +32,8 @@ export function Footer() {
 
         {/* RIGHT */}
         <div className="md:col-span-4 space-y-3">
-          <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted-grey)] mb-4">PROJECT</h4>
-          <ul className="space-y-2 text-sm font-sans">
+          <h4 className="text-[14px] font-bold uppercase tracking-[0.2em] text-[var(--muted-grey)] mb-4">PROJECT</h4>
+          <ul className="space-y-2 text-[17px] font-sans">
             <li><a href="#discover" className="hover:text-[var(--electric-blue)] transition-colors">About the Project</a></li>
             <li><a href="#atlas" className="hover:text-[var(--electric-blue)] transition-colors">Interactive Atlas</a></li>
             <li><a href="#connections" className="hover:text-[var(--electric-blue)] transition-colors">Methodology</a></li>
@@ -43,8 +43,8 @@ export function Footer() {
       </div>
 
       {/* BOTTOM */}
-      <div className="container mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] uppercase tracking-widest text-[var(--muted-grey)] space-y-4 sm:space-y-0">
-        <div>AN INTERACTIVE EXPLORATION OF URBAN INFRASTRUCTURE.</div>
+      <div className="container mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center text-[14px] uppercase tracking-widest text-[var(--muted-grey)] space-y-4 sm:space-y-0">
+        <div>BUILT BY A CSE STUDENT, IMAGINING 2100.</div>
         <div>© 2026 UNDERCITY</div>
       </div>
     </footer>

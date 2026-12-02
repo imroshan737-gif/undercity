@@ -30,21 +30,21 @@ export function ConnectionMap() {
       <div className="container mx-auto">
         {/* Header */}
         <div className="max-w-3xl mb-16 space-y-4">
-          <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--electric-blue)]">
+          <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-[var(--electric-blue)]">
             SYSTEM INTERDEPENDENCY / 003
           </span>
-          <h2 className="font-serif text-5xl md:text-7xl leading-[0.95] text-[var(--almost-black)] uppercase">
+          <h2 className="font-serif text-5xl md:text-7xl leading-[0.95] text-[#08090C] uppercase">
             Nothing works <br />
             <span className="italic font-normal">on its own.</span>
           </h2>
-          <p className="text-[17px] leading-[1.8] text-[var(--muted-grey)] font-sans pt-2">
+          <p className="text-[19px] leading-[1.8] text-[#08090C] font-sans pt-2">
             A city is not a collection of independent systems. It is a living network of dependencies.
           </p>
         </div>
 
         {/* Central Visualization Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-8 relative bg-[var(--paper-white)] border border-[var(--almost-black)]/10 p-8 flex items-center justify-center min-h-[550px]">
+          <div className="lg:col-span-8 relative bg-[var(--paper-white)] border border-[#08090C]/10 p-8 flex items-center justify-center min-h-[550px]">
             <svg viewBox="0 0 600 600" className="w-full max-w-[550px] h-auto overflow-visible">
               {/* Connection Curves */}
               {networkLinks.map((link, idx) => {
@@ -64,7 +64,7 @@ export function ConnectionMap() {
                     stroke={isHighlighted ? '#174BFF' : '#1035B9'}
                     strokeWidth={isHighlighted ? 3 : 1.5}
                     strokeDasharray={isHighlighted ? 'none' : '4 4'}
-                    opacity={isDimmed ? 0.15 : isHighlighted ? 1 : 0.4}
+                    opacity={isDimmed ? 0.15 : isHighlighted ? 1 : 0.6}
                     transition={{ duration: 0.3 }}
                   />
                 )
@@ -87,7 +87,7 @@ export function ConnectionMap() {
                     y2={pos.y}
                     stroke="#08090C"
                     strokeWidth="1"
-                    opacity={isDimmed ? 0.1 : isHighlighted ? 0.8 : 0.2}
+                    opacity={isDimmed ? 0.1 : isHighlighted ? 0.8 : 0.35}
                   />
                 )
               })}
@@ -100,7 +100,7 @@ export function ConnectionMap() {
                   textAnchor="middle"
                   dy="4"
                   fill="#FAF8F1"
-                  fontSize="11"
+                  fontSize="13"
                   fontWeight="bold"
                   className="font-sans uppercase tracking-widest"
                 >
@@ -137,7 +137,7 @@ export function ConnectionMap() {
                       textAnchor="middle"
                       dy="4"
                       fill={isSelected ? '#FAF8F1' : '#08090C'}
-                      fontSize="9"
+                      fontSize="11"
                       fontWeight="bold"
                       className="font-sans tracking-wider"
                       opacity={isDimmed ? 0.2 : 1}
@@ -151,11 +151,11 @@ export function ConnectionMap() {
           </div>
 
           {/* Right Information & Details Panel */}
-          <div className="lg:col-span-4 bg-[var(--paper-white)] border border-[var(--almost-black)]/10 p-8 min-h-[550px] flex flex-col justify-between">
+          <div className="lg:col-span-4 bg-[var(--paper-white)] border border-[#08090C]/10 p-8 min-h-[550px] flex flex-col justify-between">
             {activeNode || selectedNode ? (
               <div className="space-y-6">
-                <div className="flex items-center justify-between border-b border-[var(--almost-black)]/10 pb-4">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--electric-blue)]">
+                <div className="flex items-center justify-between border-b border-[#08090C]/10 pb-4">
+                  <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-[var(--electric-blue)]">
                     NODE INSPECTOR
                   </span>
                   <span
@@ -165,23 +165,23 @@ export function ConnectionMap() {
                 </div>
 
                 <div>
-                  <h3 className="font-serif text-3xl uppercase text-[var(--almost-black)] mb-2">
+                  <h3 className="font-serif text-3xl uppercase text-[#08090C] mb-2">
                     {(activeNode || selectedNode)?.name}
                   </h3>
-                  <p className="text-[14px] leading-relaxed text-[var(--muted-grey)]">
+                  <p className="text-[17px] leading-relaxed text-[#08090C]">
                     {(activeNode || selectedNode)?.description}
                   </p>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-[var(--almost-black)]/10">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--almost-black)]">
+                <div className="space-y-3 pt-4 border-t border-[#08090C]/10">
+                  <div className="text-[13px] font-bold uppercase tracking-wider text-[#08090C]">
                     DIRECT DEPENDENCIES:
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {(activeNode || selectedNode)?.dependencies.map((dep) => (
                       <span
                         key={dep}
-                        className="text-[11px] px-3 py-1 bg-[var(--ivory)] border border-[var(--almost-black)]/20 text-[var(--almost-black)]"
+                        className="text-[13px] px-3 py-1 bg-[var(--ivory)] border border-[#08090C]/20 text-[#08090C] font-medium"
                       >
                         {dep}
                       </span>
@@ -190,14 +190,14 @@ export function ConnectionMap() {
                 </div>
 
                 <div className="space-y-3 pt-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--almost-black)]">
+                  <div className="text-[13px] font-bold uppercase tracking-wider text-[#08090C]">
                     DEPENDENT SYSTEMS:
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {(activeNode || selectedNode)?.dependents.map((dep) => (
                       <span
                         key={dep}
-                        className="text-[11px] px-3 py-1 bg-[var(--electric-blue)]/10 text-[var(--electric-blue)] font-bold border border-[var(--electric-blue)]/30"
+                        className="text-[13px] px-3 py-1 bg-[var(--electric-blue)]/10 text-[var(--electric-blue)] font-bold border border-[var(--electric-blue)]/30"
                       >
                         {dep}
                       </span>
@@ -205,11 +205,11 @@ export function ConnectionMap() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[var(--almost-black)]/10">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--signal-orange)] mb-1">
+                <div className="pt-4 border-t border-[#08090C]/10">
+                  <div className="text-[13px] font-bold uppercase tracking-wider text-[var(--signal-orange)] mb-1">
                     POTENTIAL IMPACT ON FAILURE:
                   </div>
-                  <p className="text-[13px] leading-relaxed text-[var(--almost-black)] opacity-80">
+                  <p className="text-[16px] leading-relaxed text-[#08090C]">
                     {(activeNode || selectedNode)?.failureConsequence}
                   </p>
                 </div>
@@ -219,16 +219,16 @@ export function ConnectionMap() {
                 <div className="w-12 h-12 border border-dashed border-[var(--electric-blue)] rounded-full mx-auto flex items-center justify-center text-[var(--electric-blue)]">
                   ⊕
                 </div>
-                <h4 className="font-serif text-2xl uppercase text-[var(--almost-black)]">
+                <h4 className="font-serif text-2xl uppercase text-[#08090C]">
                   Hover or Select a Node
                 </h4>
-                <p className="text-[14px] text-[var(--muted-grey)] max-w-xs mx-auto">
+                <p className="text-[17px] text-[#08090C] max-w-xs mx-auto">
                   Interact with the network diagram to reveal critical infrastructure dependencies and cascading failure risks.
                 </p>
               </div>
             )}
 
-            <div className="pt-6 border-t border-[var(--almost-black)]/10 text-[11px] uppercase tracking-widest text-[var(--muted-grey)] flex justify-between">
+            <div className="pt-6 border-t border-[#08090C]/10 text-[13px] uppercase tracking-widest text-[#08090C] font-semibold flex justify-between">
               <span>INTERACTIVE MAP</span>
               <span>NOVA CITY GRID</span>
             </div>

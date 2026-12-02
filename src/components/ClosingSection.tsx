@@ -7,7 +7,7 @@ export function ClosingSection() {
   }
 
   return (
-    <section className="relative min-h-[700px] py-24 bg-[var(--electric-blue)] overflow-hidden flex flex-col justify-center px-8 md:px-24 text-[var(--paper-white)]">
+    <section className="relative min-h-[700px] py-24 md:py-16 bg-[var(--electric-blue)] overflow-hidden flex flex-col justify-center px-8 md:px-24 text-[var(--paper-white)]">
       {/* Background Contour Pattern */}
       <div className="absolute inset-0 opacity-15 pointer-events-none">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -32,15 +32,15 @@ export function ClosingSection() {
           </h2>
 
           <p className="text-[17px] leading-[1.8] max-w-md opacity-90 font-sans">
-            Every city has a hidden world. Now you know where to look.
+            That's the 2100 city I imagined, and built. Tell me what you'd add to it.
           </p>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 pt-4">
             <a
-              href="#atlas"
+              href="#layers"
               className="bg-[var(--ivory)] text-[var(--almost-black)] px-8 py-4 text-[13px] font-bold uppercase tracking-wider hover:bg-[var(--paper-white)] transition-colors rounded-none flex items-center space-x-2"
             >
-              <span>EXPLORE THE UNDERCITY AGAIN</span>
+              <span>VIEW THE BUILD</span>
               <span>↗</span>
             </a>
 
@@ -55,23 +55,21 @@ export function ClosingSection() {
         </div>
 
         {/* Right Engraved City Illustration */}
-        <div className="md:col-span-6 relative h-[400px] flex items-center justify-center">
-          <svg viewBox="0 0 500 400" className="w-full h-full drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
-            <rect width="500" height="400" fill="#F1EDE2" />
-            {/* City Surface */}
-            <rect x="50" y="80" width="80" height="100" fill="none" stroke="#08090C" strokeWidth="2" />
-            <rect x="180" y="50" width="120" height="130" fill="none" stroke="#08090C" strokeWidth="2" />
-            <rect x="340" y="90" width="90" height="90" fill="none" stroke="#08090C" strokeWidth="2" />
-            <line x1="0" y1="180" x2="500" y2="180" stroke="#08090C" strokeWidth="3" />
-
-            {/* Subsurface networks */}
-            <path d="M 0 220 H 500" stroke="#1035B9" strokeWidth="4" />
-            <path d="M 0 260 H 500" stroke="#1035B9" strokeWidth="2" strokeDasharray="8 4" />
-            <rect x="100" y="290" width="300" height="60" fill="none" stroke="#1035B9" strokeWidth="3" />
-            <text x="250" y="328" textAnchor="middle" fill="#1035B9" fontSize="12" className="font-sans font-bold uppercase tracking-widest">
-              PRIMARY ARTERIAL CORRIDOR
-            </text>
-          </svg>
+        <div className="md:col-span-6 relative h-[450px] overflow-hidden bg-[var(--ivory)] border border-[var(--paper-white)]/20 shadow-2xl">
+          <img
+            src="/src/assets/images/desktop/closing-plate.webp"
+            alt="City Closing Plate"
+            loading="lazy"
+            width={600}
+            height={450}
+            className="w-full h-full object-cover"
+            style={{
+              clipPath: 'inset(0 0 20% 0)',
+            }}
+          />
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="w-1/2 h-1/2 border border-[var(--almost-black)]/10" />
+          </div>
         </div>
       </div>
     </section>
