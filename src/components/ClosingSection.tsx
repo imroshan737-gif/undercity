@@ -1,5 +1,4 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 
 export function ClosingSection() {
   const scrollToTop = () => {
@@ -37,7 +36,7 @@ export function ClosingSection() {
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 pt-4">
             <a
-              href="#layers"
+              href="#archive"
               className="bg-[var(--ivory)] text-[var(--almost-black)] px-8 py-4 text-[13px] font-bold uppercase tracking-wider hover:bg-[var(--paper-white)] transition-colors rounded-none flex items-center space-x-2"
             >
               <span>VIEW THE BUILD</span>
@@ -54,22 +53,16 @@ export function ClosingSection() {
           </div>
         </div>
 
-        {/* Right Engraved City Illustration */}
-        <div className="md:col-span-6 relative h-[450px] overflow-hidden bg-[var(--ivory)] border border-[var(--paper-white)]/20 shadow-2xl">
+        {/* Right Engraved City Illustration: full image, no crop */}
+        <div className="md:col-span-6 flex justify-center">
           <img
             src="/closing-plate.webp"
-            alt="City Closing Plate"
+            alt="Engraved cross-section of the 2100 city"
             loading="lazy"
-            width={600}
-            height={450}
-            className="w-full h-full object-cover"
-            style={{
-              clipPath: 'inset(0 0 20% 0)',
-            }}
+            width={1500}
+            height={1200}
+            className="w-full h-auto shadow-2xl"
           />
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-1/2 h-1/2 border border-[var(--almost-black)]/10" />
-          </div>
         </div>
       </div>
     </section>
