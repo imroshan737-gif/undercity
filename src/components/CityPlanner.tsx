@@ -202,7 +202,7 @@ export function CityPlanner() {
               </motion.button>
               <motion.button
                 onClick={resetAll}
-                className="w-full sm:w-auto px-6 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--paper-white)]/80 hover:text-[var(--paper-white)] bg-transparent border border-[var(--paper-white)]/30 hover:border-[var(--paper-white)]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--electric-blue)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--almost-black)] transition-all"
+                className="w-full sm:w-auto px-6 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--paper-white)] bg-transparent border border-[var(--paper-white)] hover:bg-[var(--paper-white)] hover:text-[var(--almost-black)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--electric-blue)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--almost-black)] transition-all"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >

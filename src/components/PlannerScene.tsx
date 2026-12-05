@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { type Population, type Goal, type Priority } from '../data/planner'
 
 interface PlannerSceneProps {
@@ -20,8 +20,7 @@ export function PlannerScene({ population, goal, priority }: PlannerSceneProps) 
   const goalSlug = goalMap[goal]
   const prio = priorityMap[priority]
 
-  const path = `/planner/planner-${pop}-${goalSlug}-${prio}.webp`
-  const altText = `2100 city, ${population} people, ${goal}, ${priority}`
+  const path = `/planner-${pop}-${goalSlug}-${prio}.webp`
 
   // Reset error state when path changes
   useEffect(() => {
@@ -33,36 +32,31 @@ export function PlannerScene({ population, goal, priority }: PlannerSceneProps) 
 
   return (
     <div className="relative w-full aspect-[2/1] bg-[#1A1D24] border border-[#FAF8F1]/10 flex items-center justify-center overflow-hidden">
-      <AnimatePresence mode="wait">
-        {!hasError ? (
-          <motion.img
-            key={path}
-            src={path}
-            alt={altText}
-            loading="lazy"
-            width={1200}
-            height={600}
-            className="w-full h-auto object-cover"
-            onError={() => setHasError(true)}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.4,
-              ease: "easeInOut"
-            }}
-          />
-        ) : (
-          <motion.div
-            key="error"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-[#FAF8F1] font-serif italic text-xl md:text-2xl"
-          >
-            Image coming soon
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {!hasError ? (
+        <motion.img
+          key={path}
+          src={path}
+          alt={`2100 city, ${population}, ${goal}, ${priority}`}
+          loading="lazy"
+          className="w-full h-auto"
+          onError={() => setHasError(true)}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.4,
+            ease: "easeInOut"
+          }}
+        />
+      ) : (
+        <motion.div
+          key="error"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-[#FAF8F1] font-serif italic text-xl md:text-2xl"
+        >
+          Image coming soon
+        </motion.div>
+      )}
     </div>
   )
 }
