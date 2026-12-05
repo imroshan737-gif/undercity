@@ -27,24 +27,8 @@ html, body {
   font-size: 17px;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Instrument Serif', serif;
-  color: var(--almost-black);
-}
-
-.text-muted-grey { color: var(--muted-grey); }
-
-/* Prefers-reduced-motion support */
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Ensure Tailwind's base styles work */
+/* Tailwind base, components, utilities - already mobile-first by default */
+/* Only add base styles; responsive overrides use md: and lg: prefixes */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

@@ -29,12 +29,12 @@ export function Hero({ onLoadComplete }: HeroProps) {
         </svg>
       </div>
 
-      {/* Absolute layer covering the hero: object-fit: cover, object-position: bottom right, pointer-events-none, z-index: 0, opacity: 0.3 */}
+      {/* Absolute layer covering the hero: object-fit: contain, object-position: bottom, pointer-events-none, z-index: 0, opacity: 0.3 */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 opacity-30">
         <img
           src="/hero-city.webp"
           alt=""
-          className="w-full h-full object-cover object-bottom right-0"
+          className="w-full h-auto object-contain object-bottom bottom-0 left-0"
         />
       </div>
 
@@ -74,7 +74,7 @@ export function Hero({ onLoadComplete }: HeroProps) {
               className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-8 pt-4"
             >
               <a
-                href="#atlas"
+                href="#layers"
                 className="bg-[#FAF8F1] text-[#08090C] px-10 py-4 text-[15px] font-bold uppercase tracking-wider hover:bg-white transition-all rounded-none flex items-center space-x-2"
               >
                 <span>EXPLORE THE HIDDEN CITY</span>

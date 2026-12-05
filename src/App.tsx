@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { IntroSection } from './components/IntroSection'
 import { SystemsGrid } from './components/SystemsGrid'
+import { CityPlanner } from './components/CityPlanner'
 import { CityTimeline } from './components/CityTimeline'
 import { Archive } from './components/Archive'
 import { ClosingSection } from './components/ClosingSection'
@@ -32,6 +33,7 @@ function App() {
             <Hero />
             <IntroSection />
             <SystemsGrid />
+            <CityPlanner />
             <Suspense fallback={<div className="h-96" />}>
               <LazyConnectionMap />
               <LazyTimeline />

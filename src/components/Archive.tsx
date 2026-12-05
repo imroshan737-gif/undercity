@@ -75,13 +75,13 @@ export function Archive() {
           {archiveItems.map((item) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, clipPath: 'inset(100% 0 0 0)' }}
-              whileInView={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 1.2, ease: [0.19, 1, 0.22, 1] }}
               whileHover={{ y: -4 }}
               onClick={() => setSelectedItem(item)}
-              className="bg-[var(--ivory)] border border-[var(--almost-black)]/15 cursor-pointer group flex flex-col justify-between h-[500px] transition-all hover:border-[var(--electric-blue)] overflow-hidden"
+              className="bg-[var(--ivory)] border border-[var(--almost-black)]/15 cursor-pointer flex flex-col justify-between transition-all hover:border-[var(--electric-blue)] overflow-hidden"
             >
               <div className="p-6">
                 <div className="flex justify-between items-center mb-3">
@@ -119,64 +119,6 @@ export function Archive() {
           ))}
         </div>
       </div>
-
-      <AnimatePresence>
-        {selectedItem && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[var(--almost-black)]/90 backdrop-blur-md p-8 md:p-16 flex items-center justify-center"
-            onClick={() => setSelectedItem(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-[var(--paper-white)] text-[var(--almost-black)] max-w-4xl w-full p-8 md:p-12 relative border border-[var(--paper-white)]/20 shadow-2xl"
-            >
-              <button
-                onClick={() => setSelectedItem(null)}
-                className="absolute top-6 right-6 font-mono text-sm uppercase tracking-wider text-[var(--almost-black)] hover:text-[var(--electric-blue)]"
-              >
-                [CLOSE]
-              </button>
-
-              <div className="space-y-6">
-                <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--electric-blue)]">
-                  ARCHIVE RECORD {selectedItem.number}
-                </span>
-
-                <h3 className="font-serif text-4xl md:text-5xl uppercase">
-                  {selectedItem.title}
-                </h3>
-
-                <p className="font-serif italic text-xl text-[var(--electric-blue)]">
-                  "{selectedItem.copy}"
-                </p>
-
-                <p className="text-[16px] leading-relaxed font-sans text-[var(--almost-black)] opacity-90">
-                  {selectedItem.details}
-                </p>
-
-                <div className="pt-6 border-t border-[var(--almost-black)]/10 space-y-3">
-                  <div className="text-[12px] font-bold uppercase tracking-wider text-[var(--muted-grey)]">
-                    KEY ANNOTATED STRUCTURES:
-                  </div>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    {selectedItem.annotations.map((ann, i) => (
-                      <div key={i} className="bg-[var(--ivory)] p-3 border border-[var(--almost-black)]/10 text-xs font-bold uppercase tracking-wide text-[var(--almost-black)]">
-                        {ann}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   )
 }
