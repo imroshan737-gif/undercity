@@ -26,10 +26,10 @@ export function ConnectionMap() {
   }
 
   return (
-    <section id="connections" className="py-24 md:py-36 bg-[var(--ivory)] px-8 md:px-24 border-b border-[var(--almost-black)]/10">
+    <section id="connections" className="py-24 md:py-36 bg-[var(--ivory)] px-8 md:px-24 border-b border-[var(--almost-black)]/10 max-md:py-12">
       <div className="container mx-auto">
         {/* Header */}
-        <div className="max-w-3xl mb-16 space-y-4">
+        <div className="max-w-3xl mb-16 space-y-4 max-md:mb-10">
           <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-[var(--electric-blue)]">
             SYSTEM INTERDEPENDENCY / 003
           </span>
@@ -43,8 +43,8 @@ export function ConnectionMap() {
         </div>
 
         {/* Central Visualization Workspace */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-8 relative bg-[var(--paper-white)] border border-[#08090C]/10 p-8 flex items-center justify-center min-h-[550px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-md:items-start max-md:gap-6">
+          <div className="lg:col-span-8 relative bg-[var(--paper-white)] border border-[#08090C]/10 p-8 flex items-center justify-center min-h-[550px] max-md:min-h-0 max-md:w-full max-md:h-auto max-md:aspect-[4/3] max-md:max-h-[360px]">
             <svg viewBox="0 0 600 600" className="w-full max-w-[550px] h-auto overflow-visible">
               {/* Connection Curves */}
               {networkLinks.map((link, idx) => {

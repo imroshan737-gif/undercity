@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-export function Navbar() {
+interface NavbarProps {
+  onDescend?: () => void
+}
+
+export function Navbar({ onDescend }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -60,13 +64,13 @@ export function Navbar() {
             <span className="font-bold text-[var(--almost-black)]">NOVA CITY</span>
           </div>
 
-          <a
-            href="#atlas"
+          <button
+            onClick={onDescend}
             className="bg-[var(--almost-black)] text-[var(--ivory)] px-6 py-3 text-[13px] font-medium uppercase tracking-wider flex items-center space-x-2 hover:bg-[var(--electric-blue)] transition-colors rounded-none"
           >
             <span>ENTER THE UNDERCITY</span>
             <span>→</span>
-          </a>
+          </button>
         </div>
 
         {/* Mobile Hamburger Button */}
