@@ -62,9 +62,9 @@ export const priorityOptions: PlannerOption<Priority>[] = [
   },
 ]
 
-export const defaultPopulation: Population = '8M'
-export const defaultGoal: Goal = 'water-secure'
-export const defaultPriority: Priority = 'fast-transit'
+export const defaultPopulation: Population | null = null
+export const defaultGoal: Goal | null = null
+export const defaultPriority: Priority | null = null
 
 // One weak point per case (27 total). Key format: "{pop}-{goal}-{priority}"
 export const weakPoints: Record<string, string> = {

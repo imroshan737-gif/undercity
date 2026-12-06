@@ -4,7 +4,8 @@ import { PlannerControls } from './PlannerControls'
 import { PlannerScene } from './PlannerScene'
 import { defaultPopulation, defaultGoal, defaultPriority, type Population, type Goal, type Priority, getWeakPoint } from '../data/planner'
 
-function getSummary(population: Population, goal: Goal, priority: Priority): string {
+function getSummary(population: Population | null, goal: Goal | null, priority: Priority | null): string {
+  if (!population || !goal || !priority) return ''
   const goalLabels: Record<Goal, string> = {
     'carbon-neutral': 'Carbon-neutral',
     'water-secure': 'Water-secure',
@@ -18,11 +19,13 @@ function getSummary(population: Population, goal: Goal, priority: Priority): str
   return `${population} people · ${goalLabels[goal]} · ${priorityLabels[priority]}`
 }
 
-function getGoalLabel(goal: Goal): string {
+function getGoalLabel(goal: Goal | null): string {
+  if (!goal) return ''
   return goal === 'carbon-neutral' ? 'Carbon-neutral' : goal === 'water-secure' ? 'Water-secure' : 'Heat-resilient'
 }
 
-function getPriorityLabel(priority: Priority): string {
+function getPriorityLabel(priority: Priority | null): string {
+  if (!priority) return ''
   return priority === 'fast-transit' ? 'Fast transit' : priority === 'green-space' ? 'Green space' : 'Cheap energy'
 }
 
@@ -36,21 +39,23 @@ function downloadPNG(dataUrl: string, filename: string) {
 }
 
 export function CityPlanner() {
-  const [population, setPopulation] = useState<Population>(defaultPopulation)
-  const [goal, setGoal] = useState<Goal>(defaultGoal)
-  const [priority, setPriority] = useState<Priority>(defaultPriority)
+  const [population, setPopulation] = useState<Population | null>(defaultPopulation)
+  const [goal, setGoal] = useState<Goal | null>(defaultGoal)
+  const [priority, setPriority] = useState<Priority | null>(defaultPriority)
   const [isSaving, setIsSaving] = useState(false)
 
   const plannerRef = useRef<HTMLDivElement>(null)
 
+  const isAllSelected = population !== null && goal !== null && priority !== null
+
   const resetAll = useCallback(() => {
-    setPopulation(defaultPopulation)
-    setGoal(defaultGoal)
-    setPriority(defaultPriority)
+    setPopulation(null)
+    setGoal(null)
+    setPriority(null)
   }, [])
 
   const saveCity = useCallback(async () => {
-    if (!plannerRef.current) return
+    if (!plannerRef.current || !isAllSelected || !population || !goal || !priority) return
 
     setIsSaving(true)
 
@@ -156,9 +161,9 @@ export function CityPlanner() {
     } finally {
       setIsSaving(false)
     }
-  }, [population, goal, priority])
+  }, [population, goal, priority, isAllSelected])
 
-  const weakPoint = getWeakPoint(population, goal, priority)
+  const weakPoint = isAllSelected && population && goal && priority ? getWeakPoint(population, goal, priority) : ''
 
   return (
     <section id="planner" ref={plannerRef} className="py-24 md:py-32 bg-[var(--almost-black)] px-8 md:px-24 border-t border-[var(--almost-black)]/20">
@@ -193,10 +198,10 @@ export function CityPlanner() {
             <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-[var(--paper-white)]/10">
               <motion.button
                 onClick={saveCity}
-                disabled={isSaving}
-                className="w-full sm:w-auto px-6 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--paper-white)] bg-[var(--electric-blue)] hover:bg-[var(--deep-cobalt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--electric-blue)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--almost-black)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+                disabled={isSaving || !isAllSelected}
+                className="w-full sm:w-auto px-6 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--paper-white)] bg-[var(--electric-blue)] hover:bg-[var(--deep-cobalt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--electric-blue)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--almost-black)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                whileHover={isAllSelected ? { scale: 1.02 } : {}}
+                whileTap={isAllSelected ? { scale: 0.98 } : {}}
               >
                 {isSaving ? 'SAVING…' : 'SAVE THIS CITY ↓'}
               </motion.button>
@@ -222,47 +227,51 @@ export function CityPlanner() {
         </div>
 
         {/* Readout Bar */}
-        <motion.div
-          className="px-6 py-4 border border-[var(--paper-white)]/10 rounded-none bg-[var(--almost-black)]"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6, ease: [0.19, 1, 0.22, 1] }}
-        >
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm md:text-base">
-            <div className="flex flex-wrap items-center gap-3 text-[var(--paper-white)]">
-              <span className="font-medium">Population:</span>
-              <span className="px-3 py-1 bg-[var(--electric-blue)] text-[var(--paper-white)] text-xs uppercase tracking-[0.1em]">
-                {population}
-              </span>
-              <span className="font-medium">Goal:</span>
-              <span className="px-3 py-1 border border-[var(--paper-white)]/30 text-[var(--paper-white)]/80 text-xs uppercase tracking-[0.1em]">
-                {getGoalLabel(goal)}
-              </span>
-              <span className="font-medium">Priority:</span>
-              <span className="px-3 py-1 border border-[var(--paper-white)]/30 text-[var(--paper-white)]/80 text-xs uppercase tracking-[0.1em]">
-                {getPriorityLabel(priority)}
-              </span>
+        {isAllSelected && population && goal && priority && (
+          <motion.div
+            className="px-6 py-4 border border-[var(--paper-white)]/10 rounded-none bg-[var(--almost-black)]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.6, ease: [0.19, 1, 0.22, 1] }}
+          >
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm md:text-base">
+              <div className="flex flex-wrap items-center gap-3 text-[var(--paper-white)]">
+                <span className="font-medium">Population:</span>
+                <span className="px-3 py-1 bg-[var(--electric-blue)] text-[var(--paper-white)] text-xs uppercase tracking-[0.1em]">
+                  {population}
+                </span>
+                <span className="font-medium">Goal:</span>
+                <span className="px-3 py-1 border border-[var(--paper-white)]/30 text-[var(--paper-white)]/80 text-xs uppercase tracking-[0.1em]">
+                  {getGoalLabel(goal)}
+                </span>
+                <span className="font-medium">Priority:</span>
+                <span className="px-3 py-1 border border-[var(--paper-white)]/30 text-[var(--paper-white)]/80 text-xs uppercase tracking-[0.1em]">
+                  {getPriorityLabel(priority)}
+                </span>
+              </div>
+              <p className="text-[var(--muted-grey)] font-medium">
+                {getSummary(population, goal, priority)}
+              </p>
             </div>
-            <p className="text-[var(--muted-grey)] font-medium">
-              {getSummary(population, goal, priority)}
-            </p>
-          </div>
-        </motion.div>
+          </motion.div>
+        )}
 
         {/* Weak Point Card */}
-        <motion.div
-          className="p-6 border border-[#FAF8F1] bg-transparent"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.7, ease: [0.19, 1, 0.22, 1] }}
-        >
-          <h3 className="font-serif italic text-2xl md:text-3xl text-[#FAF8F1] mb-3">
-            Your city's weak point.
-          </h3>
-          <p className="text-base md:text-lg text-[#FAF8F1] leading-relaxed max-w-3xl">
-            {weakPoint}
-          </p>
-        </motion.div>
+        {isAllSelected && (
+          <motion.div
+            className="p-6 border border-[#FAF8F1] bg-transparent"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.7, ease: [0.19, 1, 0.22, 1] }}
+          >
+            <h3 className="font-serif italic text-2xl md:text-3xl text-[#FAF8F1] mb-3">
+              Your city's weak point.
+            </h3>
+            <p className="text-base md:text-lg text-[#FAF8F1] leading-relaxed max-w-3xl">
+              {weakPoint}
+            </p>
+          </motion.div>
+        )}
       </div>
     </section>
   )

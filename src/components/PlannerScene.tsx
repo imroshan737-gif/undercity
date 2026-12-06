@@ -3,9 +3,9 @@ import { motion } from 'framer-motion'
 import { type Population, type Goal, type Priority } from '../data/planner'
 
 interface PlannerSceneProps {
-  population: Population
-  goal: Goal
-  priority: Priority
+  population: Population | null
+  goal: Goal | null
+  priority: Priority | null
 }
 
 export function PlannerScene({ population, goal, priority }: PlannerSceneProps) {
@@ -16,9 +16,11 @@ export function PlannerScene({ population, goal, priority }: PlannerSceneProps) 
   const goalMap: Record<Goal, string> = { 'carbon-neutral': 'carbon', 'water-secure': 'water', 'heat-resilient': 'heat' }
   const priorityMap: Record<Priority, string> = { 'fast-transit': 'transit', 'green-space': 'green', 'cheap-energy': 'energy' }
 
-  const pop = popMap[population]
-  const goalSlug = goalMap[goal]
-  const prio = priorityMap[priority]
+  const isAllSelected = population !== null && goal !== null && priority !== null
+
+  const pop = population ? popMap[population] : ''
+  const goalSlug = goal ? goalMap[goal] : ''
+  const prio = priority ? priorityMap[priority] : ''
 
   const path = `/planner-${pop}-${goalSlug}-${prio}.webp`
 
@@ -29,6 +31,16 @@ export function PlannerScene({ population, goal, priority }: PlannerSceneProps) 
 
   const prefersReducedMotion = typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (!isAllSelected) {
+    return (
+      <div className="relative w-full aspect-[2/1] bg-[#1A1D24] border border-[#FAF8F1]/10 flex items-center justify-center p-8 text-center">
+        <span className="text-[#FAF8F1] font-serif italic text-xl md:text-2xl">
+          Choose all three to build your city
+        </span>
+      </div>
+    )
+  }
 
   return (
     <div className="relative w-full aspect-[2/1] bg-[#1A1D24] border border-[#FAF8F1]/10 flex items-center justify-center overflow-hidden">

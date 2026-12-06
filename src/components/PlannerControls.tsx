@@ -3,9 +3,9 @@ import { motion } from 'framer-motion'
 import { populationOptions, goalOptions, priorityOptions, type Population, type Goal, type Priority } from '../data/planner'
 
 interface PlannerControlsProps {
-  population: Population
-  goal: Goal
-  priority: Priority
+  population: Population | null
+  goal: Goal | null
+  priority: Priority | null
   onPopulationChange: (value: Population) => void
   onGoalChange: (value: Goal) => void
   onPriorityChange: (value: Priority) => void
@@ -19,7 +19,7 @@ function SegmentedGroup<T extends string>({
 }: {
   label: string
   options: { value: T; label: string; description: string }[]
-  selected: T
+  selected: T | null
   onChange: (value: T) => void
 }) {
   return (
