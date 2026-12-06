@@ -176,6 +176,10 @@ UNDERCITY is a design and storytelling project. The city is fictional ("NOVA CIT
 ---
 
 
-
-
 **UNDERCITY: The City Beneath the City.**
+
+---
+
+## Licence
+
+This project is licensed under the MIT Licence. See the [LICENSE](LICENSE) file for details.
