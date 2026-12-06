@@ -169,10 +169,10 @@ export function CityPlanner() {
             CITY PLANNER / 006
           </span>
           <h2 className="font-serif text-[clamp(56px,7vw,104px)] leading-[0.95] text-[var(--paper-white)] uppercase">
-            Build your 2100 city.
+            Build a 2100 city.
           </h2>
           <p className="text-base md:text-lg text-[var(--muted-grey)] leading-relaxed max-w-xl">
-            Pick three choices. Watch the city underneath change.
+            Choose a population, a goal and a priority. The image and the weak point update to show what that choice costs.
           </p>
         </div>
 
@@ -257,7 +257,7 @@ export function CityPlanner() {
           transition={{ duration: 0.5, delay: 0.7, ease: [0.19, 1, 0.22, 1] }}
         >
           <h3 className="font-serif italic text-2xl md:text-3xl text-[#FAF8F1] mb-3">
-            Your weak point:
+            Your city's weak point.
           </h3>
           <p className="text-base md:text-lg text-[#FAF8F1] leading-relaxed max-w-3xl">
             {weakPoint}

@@ -44,7 +44,7 @@ export function Footer() {
 
       {/* BOTTOM */}
       <div className="container mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center text-[14px] uppercase tracking-widest text-[var(--muted-grey)] space-y-4 sm:space-y-0">
-        <div>BUILT BY A CSE STUDENT, IMAGINING 2100.</div>
+        <div>A student's guess at 2100.</div>
         <div>© 2026 UNDERCITY</div>
       </div>
     </footer>

@@ -63,8 +63,7 @@ export function Hero({ onLoadComplete }: HeroProps) {
               transition={{ duration: 1, delay: 0.4 }}
               className="text-[#FAF8F1] text-[18px] md:text-[20px] leading-[1.8] max-w-[440px]"
             >
-              Every street has another world beneath it. Explore the hidden systems,
-              connections and infrastructure that keep a city alive.
+              Every street sits on top of a network most people never see: pipes, cables, tunnels and drains. I built a 2100 version of that network to show how much depends on it.
             </motion.p>
 
             <motion.div
@@ -79,13 +78,6 @@ export function Hero({ onLoadComplete }: HeroProps) {
               >
                 <span>EXPLORE THE HIDDEN CITY</span>
                 <span>↗</span>
-              </a>
-              <a
-                href="#discover"
-                className="text-[#FAF8F1] text-[15px] font-medium uppercase tracking-wider hover:underline underline-offset-8 transition-all flex items-center space-x-2"
-              >
-                <span>Discover how it works</span>
-                <span>→</span>
               </a>
             </motion.div>
           </div>

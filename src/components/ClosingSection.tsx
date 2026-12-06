@@ -31,7 +31,7 @@ export function ClosingSection() {
           </h2>
 
           <p className="text-[17px] leading-[1.8] max-w-md opacity-90 font-sans">
-            That's the 2100 city I imagined, and built. Tell me what you'd add to it.
+            That is the 2100 city I imagined and built. Tell me what you would change.
           </p>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 pt-4">
@@ -47,7 +47,7 @@ export function ClosingSection() {
               onClick={scrollToTop}
               className="text-[var(--paper-white)] text-[13px] font-medium uppercase tracking-wider hover:underline underline-offset-8 transition-all flex items-center space-x-2"
             >
-              <span>RETURN TO THE SURFACE</span>
+              <span>RETURN TO THE TOP</span>
               <span>↑</span>
             </button>
           </div>

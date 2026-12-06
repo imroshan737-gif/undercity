@@ -47,7 +47,7 @@ export function SystemsGrid({ onSelectSystem }: SystemsGridProps) {
             transition={{ delay: 0.2 }}
             className="text-[19px] leading-[1.8] text-[var(--almost-black)] font-sans pt-2"
           >
-            Discover the invisible networks that make modern urban life possible.
+            Under the roads runs water, power, transport, data and waste. Each one only works when the others do.
           </motion.p>
         </div>
 

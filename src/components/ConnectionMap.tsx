@@ -38,7 +38,7 @@ export function ConnectionMap() {
             <span className="italic font-normal">on its own.</span>
           </h2>
           <p className="text-[19px] leading-[1.8] text-[#08090C] font-sans pt-2">
-            A city is not a collection of independent systems. It is a living network of dependencies.
+            A city is a set of systems that depend on each other. Here is how those links connect.
           </p>
         </div>
 
