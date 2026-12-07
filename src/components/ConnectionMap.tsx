@@ -1,5 +1,4 @@
-import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState } from 'react'
 import { networkNodes, networkLinks, NetworkNode } from '../data/network'
 
 export function ConnectionMap() {
@@ -25,6 +24,8 @@ export function ConnectionMap() {
     )
   }
 
+  const current = activeNode || selectedNode
+
   return (
     <section id="connections" className="py-24 md:py-36 bg-[var(--ivory)] px-8 md:px-24 border-b border-[var(--almost-black)]/10 max-md:py-12">
       <div className="container mx-auto">
@@ -43,8 +44,8 @@ export function ConnectionMap() {
         </div>
 
         {/* Central Visualization Workspace */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-md:items-start max-md:gap-6">
-          <div className="lg:col-span-8 relative bg-[var(--paper-white)] border border-[#08090C]/10 p-8 flex items-center justify-center min-h-[550px] max-md:min-h-0 max-md:w-full max-md:h-auto max-md:aspect-[4/3] max-md:max-h-[360px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start max-md:items-start max-md:gap-6">
+          <div className="lg:col-span-8 relative bg-[var(--paper-white)] border border-[#08090C]/10 p-8 flex items-center justify-center h-[600px] max-md:min-h-0 max-md:w-full max-md:h-auto max-md:aspect-[4/3] max-md:max-h-[360px]">
             <svg viewBox="0 0 600 600" className="w-full max-w-[550px] h-auto overflow-visible">
               {/* Connection Curves */}
               {networkLinks.map((link, idx) => {
@@ -57,7 +58,7 @@ export function ConnectionMap() {
                 const isDimmed = activeNode && !isHighlighted
 
                 return (
-                  <motion.path
+                  <path
                     key={idx}
                     d={`M ${posA.x} ${posA.y} Q ${center.x} ${center.y}, ${posB.x} ${posB.y}`}
                     fill="none"
@@ -65,7 +66,7 @@ export function ConnectionMap() {
                     strokeWidth={isHighlighted ? 3 : 1.5}
                     strokeDasharray={isHighlighted ? 'none' : '4 4'}
                     opacity={isDimmed ? 0.15 : isHighlighted ? 1 : 0.6}
-                    transition={{ duration: 0.3 }}
+                    style={{ transition: 'stroke 0.3s, stroke-width 0.3s, opacity 0.3s' }}
                   />
                 )
               })}
@@ -124,14 +125,17 @@ export function ConnectionMap() {
                     onMouseLeave={() => setActiveNode(null)}
                     onClick={() => setSelectedNode(node)}
                   >
-                    <motion.circle
+                    {/* Fixed invisible hit area, larger than the node, so hover never flickers */}
+                    <circle r="34" fill="transparent" />
+
+                    {/* Visible node: no scale on hover, colour change only */}
+                    <circle
                       r="26"
                       fill={isSelected ? '#174BFF' : '#F1EDE2'}
                       stroke={node.color}
-                      strokeWidth="2.5"
-                      animate={{ scale: isSelected ? 1.25 : 1 }}
-                      transition={{ duration: 0.2 }}
+                      strokeWidth={isSelected ? 3.5 : 2.5}
                       opacity={isDimmed ? 0.2 : 1}
+                      pointerEvents="none"
                     />
                     <text
                       textAnchor="middle"
@@ -141,6 +145,7 @@ export function ConnectionMap() {
                       fontWeight="bold"
                       className="font-sans tracking-wider"
                       opacity={isDimmed ? 0.2 : 1}
+                      pointerEvents="none"
                     >
                       {node.label}
                     </text>
@@ -151,8 +156,8 @@ export function ConnectionMap() {
           </div>
 
           {/* Right Information & Details Panel */}
-          <div className="lg:col-span-4 bg-[var(--paper-white)] border border-[#08090C]/10 p-8 min-h-[550px] flex flex-col justify-between">
-            {activeNode || selectedNode ? (
+          <div className="lg:col-span-4 bg-[var(--paper-white)] border border-[#08090C]/10 p-8 h-[600px] overflow-hidden flex flex-col">
+            {current ? (
               <div className="space-y-6">
                 <div className="flex items-center justify-between border-b border-[#08090C]/10 pb-4">
                   <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-[var(--electric-blue)]">
@@ -160,16 +165,16 @@ export function ConnectionMap() {
                   </span>
                   <span
                     className="w-3 h-3 rounded-full"
-                    style={{ backgroundColor: (activeNode || selectedNode)?.color }}
+                    style={{ backgroundColor: current.color }}
                   />
                 </div>
 
                 <div>
                   <h3 className="font-serif text-3xl uppercase text-[#08090C] mb-2">
-                    {(activeNode || selectedNode)?.name}
+                    {current.name}
                   </h3>
                   <p className="text-[17px] leading-relaxed text-[#08090C]">
-                    {(activeNode || selectedNode)?.description}
+                    {current.description}
                   </p>
                 </div>
 
@@ -178,7 +183,7 @@ export function ConnectionMap() {
                     DIRECT DEPENDENCIES:
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {(activeNode || selectedNode)?.dependencies.map((dep) => (
+                    {current.dependencies.map((dep) => (
                       <span
                         key={dep}
                         className="text-[13px] px-3 py-1 bg-[var(--ivory)] border border-[#08090C]/20 text-[#08090C] font-medium"
@@ -194,7 +199,7 @@ export function ConnectionMap() {
                     DEPENDENT SYSTEMS:
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {(activeNode || selectedNode)?.dependents.map((dep) => (
+                    {current.dependents.map((dep) => (
                       <span
                         key={dep}
                         className="text-[13px] px-3 py-1 bg-[var(--electric-blue)]/10 text-[var(--electric-blue)] font-bold border border-[var(--electric-blue)]/30"
@@ -210,7 +215,7 @@ export function ConnectionMap() {
                     POTENTIAL IMPACT ON FAILURE:
                   </div>
                   <p className="text-[16px] leading-relaxed text-[#08090C]">
-                    {(activeNode || selectedNode)?.failureConsequence}
+                    {current.failureConsequence}
                   </p>
                 </div>
               </div>
