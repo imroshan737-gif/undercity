@@ -1,0 +1,317 @@
+/* Smooth UI transitions, range slider styling, and comprehensive Dark Mode theme overrides */
+
+/* Smooth scrolling across anchor navigation */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Smooth theme & surface transitions */
+body,
+header,
+section,
+footer {
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.25s ease,
+              border-color 0.3s ease;
+}
+
+/* Smoother frosted header over scrolling content */
+header {
+  background-color: rgba(241, 237, 226, 0.9) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(8, 9, 12, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--electric-blue);
+}
+
+/* Custom Range Slider Scrubber for ImageSlider */
+.undercity-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: rgba(8, 9, 12, 0.18);
+  outline: none;
+  transition: background 0.25s ease;
+}
+
+.undercity-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--electric-blue);
+  border: 2px solid var(--paper-white);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.undercity-range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: var(--deep-cobalt);
+}
+
+.undercity-range-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: var(--electric-blue);
+  border: 2px solid var(--paper-white);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+/* Filmstrip slim scrollbar */
+.undercity-filmstrip::-webkit-scrollbar {
+  height: 5px;
+}
+
+/* ============================================================================
+   DARK MODE THEME OVERRIDES (html.dark)
+   Preserves UNDERCITY's editorial palette while keeping existing components intact
+   ============================================================================ */
+
+html.dark {
+  --muted-grey: #9B9A94;
+}
+
+html.dark body,
+html.dark #root > div {
+  background-color: #08090C;
+  color: #FAF8F1;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #08090C;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(250, 248, 241, 0.22);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--water-blue);
+}
+
+html.dark .undercity-range-slider {
+  background: rgba(250, 248, 241, 0.2);
+}
+
+html.dark .undercity-range-slider::-webkit-slider-thumb {
+  background: var(--water-blue);
+  border-color: #08090C;
+}
+
+html.dark .undercity-range-slider::-moz-range-thumb {
+  background: var(--water-blue);
+  border-color: #08090C;
+}
+
+/* Navbar in Dark Mode */
+html.dark header {
+  background-color: rgba(8, 9, 12, 0.88) !important;
+  border-bottom-color: rgba(250, 248, 241, 0.12) !important;
+}
+
+html.dark header span,
+html.dark header nav,
+html.dark header a {
+  color: #FAF8F1;
+}
+
+html.dark header nav a:hover {
+  color: var(--water-blue);
+}
+
+html.dark header svg rect[stroke="var(--almost-black)"] {
+  stroke: #FAF8F1;
+}
+
+html.dark header button[aria-label="Open Menu"] span {
+  background-color: #FAF8F1;
+}
+
+html.dark header button:not([aria-label]) {
+  background-color: var(--electric-blue);
+  color: #FAF8F1;
+}
+
+html.dark header button:not([aria-label]):hover {
+  background-color: var(--water-blue);
+  color: #08090C;
+}
+
+/* Light-ivory sections adapted cleanly to Obsidian Dark Mode */
+html.dark #discover,
+html.dark #layers,
+html.dark #connections,
+html.dark #archive {
+  background-color: #0B0D12 !important;
+  color: #FAF8F1 !important;
+  border-color: rgba(250, 248, 241, 0.12) !important;
+}
+
+/* Cards & elevated panels inside dark-adapted sections */
+html.dark #layers a,
+html.dark #archive .grid > div,
+html.dark #connections .lg\:col-span-8,
+html.dark #connections .lg\:col-span-4 {
+  background-color: #11141B !important;
+  border-color: rgba(250, 248, 241, 0.14) !important;
+  color: #FAF8F1 !important;
+}
+
+html.dark #layers a:hover,
+html.dark #archive .grid > div:hover {
+  border-color: var(--water-blue) !important;
+}
+
+/* Typography color adjustments for existing hardcoded #08090C classes in light-first components */
+html.dark #discover h2,
+html.dark #discover p,
+html.dark #discover div,
+html.dark #layers h2,
+html.dark #layers h3,
+html.dark #layers p,
+html.dark #layers span,
+html.dark #connections h2,
+html.dark #connections h3,
+html.dark #connections h4,
+html.dark #connections p,
+html.dark #connections div,
+html.dark #archive h2,
+html.dark #archive h3,
+html.dark #archive p,
+html.dark #archive span,
+html.dark #archive div {
+  color: #FAF8F1;
+}
+
+/* Preserve accent blues and oranges in dark mode */
+html.dark #discover .text-\[var\(--electric-blue\)\],
+html.dark #layers .text-\[var\(--electric-blue\)\],
+html.dark #connections .text-\[var\(--electric-blue\)\],
+html.dark #archive .text-\[var\(--electric-blue\)\] {
+  color: var(--water-blue) !important;
+}
+
+html.dark #connections .text-\[var\(--signal-orange\)\] {
+  color: var(--signal-orange) !important;
+}
+
+html.dark #discover .border-t {
+  border-top-color: rgba(250, 248, 241, 0.18) !important;
+}
+
+/* ConnectionMap SVG nodes & lines in Dark Mode */
+html.dark #connections svg line[stroke="#08090C"] {
+  stroke: rgba(250, 248, 241, 0.35);
+}
+
+html.dark #connections svg circle[fill="#F1EDE2"] {
+  fill: #161B26;
+}
+
+html.dark #connections svg text[fill="#08090C"] {
+  fill: #FAF8F1;
+}
+
+html.dark #connections svg circle[fill="#08090C"] {
+  fill: #174BFF;
+}
+
+html.dark #connections .bg-\[var\(--ivory\)\] {
+  background-color: #1A1F2B !important;
+  border-color: rgba(250, 248, 241, 0.2) !important;
+}
+
+/* Archive image visibility fix: prevent mix-blend-multiply from vanishing on dark surfaces */
+html.dark #archive img {
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+
+html.dark #archive .bg-\[var\(--ivory\)\] {
+  background-color: #141822 !important;
+}
+
+/* Archive ExpandedPanel modal in Dark Mode */
+html.dark #archive [role="dialog"] > div {
+  background-color: #11141B !important;
+  border-color: rgba(53, 169, 255, 0.35) !important;
+  color: #FAF8F1 !important;
+}
+
+html.dark #archive [role="dialog"] button[aria-label="Close expanded view"] {
+  color: #FAF8F1 !important;
+}
+
+html.dark #archive [role="dialog"] button[aria-label="Close expanded view"]:hover {
+  color: var(--water-blue) !important;
+}
+
+html.dark #archive [role="dialog"] .border-\[var\(--almost-black\)\]\/20,
+html.dark #archive [role="dialog"] .border-t {
+  border-color: rgba(250, 248, 241, 0.2) !important;
+}
+
+/* CityTimeline dark mode adaptation */
+html.dark #timeline {
+  background-color: #090B10 !important;
+  color: #FAF8F1 !important;
+}
+
+html.dark #timeline h2,
+html.dark #timeline p,
+html.dark #timeline div {
+  color: #FAF8F1;
+}
+
+html.dark #timeline button:not(.bg-\[\#174BFF\]) {
+  border-color: rgba(250, 248, 241, 0.2);
+}
+
+html.dark #timeline button.bg-\[\#174BFF\] {
+  background-color: #174BFF !important;
+  border-color: #174BFF !important;
+  color: #FAF8F1 !important;
+}
+
+html.dark #timeline .border {
+  border-color: rgba(250, 248, 241, 0.18);
+}
+
+/* LoadingScreen in Dark Mode */
+html.dark .fixed.inset-0.z-50.bg-\[var\(--ivory\)\] {
+  background-color: #08090C !important;
+}
+
+html.dark .fixed.inset-0.z-50.bg-\[var\(--ivory\)\] h1 {
+  color: #FAF8F1 !important;
+}
+
+html.dark .fixed.inset-0.z-50.bg-\[var\(--ivory\)\] .bg-\[var\(--almost-black\)\] {
+  background-color: #FAF8F1 !important;
+}
+
+/* Deep cobalt atmosphere on Hero & ClosingSection in Dark Mode */
+html.dark section.bg-\[var\(--electric-blue\)\] {
+  background-color: #0E298A !important;
+}

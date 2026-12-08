@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ThemeToggle } from './ThemeToggle'
 
 interface NavbarProps {
   onDescend?: () => void
@@ -22,6 +23,7 @@ export function Navbar({ onDescend }: NavbarProps) {
     { name: 'The Layers', href: '#layers' },
     { name: 'The Connections', href: '#connections' },
     { name: 'The Archive', href: '#archive' },
+    { name: 'All Plates', href: '#gallery' },
   ]
 
   return (
@@ -57,12 +59,14 @@ export function Navbar({ onDescend }: NavbarProps) {
           ))}
         </nav>
 
-        {/* RIGHT: City selector & Enter button */}
-        <div className="hidden md:flex items-center space-x-6">
-          <div className="flex items-center space-x-2 text-[12px] tracking-wider uppercase text-[var(--muted-grey)]">
+        {/* RIGHT: City selector, Dark mode toggle & Enter button */}
+        <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
+          <div className="hidden lg:flex items-center space-x-2 text-[12px] tracking-wider uppercase text-[var(--muted-grey)]">
             <span>City:</span>
             <span className="font-bold text-[var(--almost-black)]">NOVA CITY</span>
           </div>
+
+          <ThemeToggle />
 
           <button
             onClick={onDescend}
@@ -73,16 +77,19 @@ export function Navbar({ onDescend }: NavbarProps) {
           </button>
         </div>
 
-        {/* Mobile Hamburger Button */}
-        <button
-          onClick={() => setMobileMenuOpen(true)}
-          className="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5 focus:outline-none"
-          aria-label="Open Menu"
-        >
-          <span className="w-6 h-0.5 bg-[var(--almost-black)]"></span>
-          <span className="w-6 h-0.5 bg-[var(--almost-black)]"></span>
-          <span className="w-6 h-0.5 bg-[var(--almost-black)]"></span>
-        </button>
+        {/* Mobile Controls: Theme Toggle & Hamburger Button */}
+        <div className="md:hidden flex items-center space-x-3">
+          <ThemeToggle />
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            className="flex flex-col justify-center items-center w-8 h-8 space-y-1.5 focus:outline-none"
+            aria-label="Open Menu"
+          >
+            <span className="w-6 h-0.5 bg-[var(--almost-black)]"></span>
+            <span className="w-6 h-0.5 bg-[var(--almost-black)]"></span>
+            <span className="w-6 h-0.5 bg-[var(--almost-black)]"></span>
+          </button>
+        </div>
       </header>
 
       {/* Full-Screen Mobile Overlay Menu */}
@@ -127,6 +134,7 @@ export function Navbar({ onDescend }: NavbarProps) {
 
             <div className="pt-8 border-t border-[var(--paper-white)]/20 flex justify-between items-center text-xs uppercase tracking-widest text-[var(--muted-grey)]">
               <span>NOVA CITY</span>
+              <ThemeToggle variant="overlay" />
               <span>EST. 2026</span>
             </div>
           </motion.div>
