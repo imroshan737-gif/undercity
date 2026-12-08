@@ -62,6 +62,15 @@ npm run dev
 
 Open the local address shown in the terminal, usually `http://localhost:5173`.
 
+## Contributing
+
+Before you change anything, read these files in order:
+
+1. [Contribution_setup.md](Contribution_setup.md)
+2. [Rules.md](Rules.md)
+3. [contributions.md](contributions.md)
+4. [changes.md](changes.md)
+
 ### Other commands
 
 ```bash
