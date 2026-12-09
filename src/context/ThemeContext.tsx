@@ -9,16 +9,13 @@ interface ThemeContextValue {
   toggleTheme: () => void
 }
 
-const STORAGE_KEY = 'undercity-theme'
+const STORAGE_KEY = 'undercity-user-theme'
 
 export function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'light'
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
     if (stored === 'dark' || stored === 'light') return stored
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark'
-    }
   } catch {
     // Ignore storage access errors in restricted environments
   }
@@ -33,6 +30,15 @@ export function applyThemeToDom(theme: Theme) {
   root.style.colorScheme = theme
 }
 
+function saveThemePreference(theme: Theme) {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(STORAGE_KEY, theme)
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -40,19 +46,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     applyThemeToDom(theme)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, theme)
-    } catch {
-      // Ignore storage access errors
-    }
   }, [theme])
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next)
+    saveThemePreference(next)
   }, [])
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'))
+    setThemeState((prev) => {
+      const next: Theme = prev === 'dark' ? 'light' : 'dark'
+      saveThemePreference(next)
+      return next
+    })
   }, [])
 
   return (
