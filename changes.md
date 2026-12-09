@@ -4,6 +4,11 @@ Add a new entry at the top of "Completed" for every change. Move items from "Sti
 
 ## Completed
 
+### 2026-12-09
+- Image slider (`src/components/ImageSlider.tsx`, `src/data/gallery.ts`): added an interactive slider across all 43 available images with category filters, range scrubber, thumbnail filmstrip, drag/keyboard navigation, and fullscreen view.
+- Dark mode (`src/context/ThemeContext.tsx`, `src/components/ThemeToggle.tsx`, `src/styles/enhancements.css`, `src/components/Navbar.tsx`): added a persistent light/dark theme toggle in the navbar and dark mode styling across all sections and modals.
+- Smooth UI (`src/styles/enhancements.css`, `src/components/ScrollProgressBar.tsx`, `src/App.tsx`): added smooth scrolling, frosted header backdrop, spring scroll progress indicator, back-to-top button, and reduced-motion support.
+
 ### 2026-12-07
 - Connection map: removed hover scale to stop node jitter; fixed panel height.
 - Archive: cards open an expanded popup over a blurred backdrop.
